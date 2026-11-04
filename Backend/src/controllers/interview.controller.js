@@ -1,18 +1,30 @@
+const path = require('path')
 const pdfParse = require('pdf-parse')
+const mammoth = require('mammoth')
 const generateInterviewReport = require('../services/ai.services')
 const interviewReportModel = require('../models/interviewReport.model')
 
-async function extractPdfText(buffer) {
-    if (!buffer) return ''
+async function extractResumeText(file) {
+    const extension = path.extname(file.originalname).toLowerCase()
 
-    const uint8Array = new Uint8Array(buffer)
-    const pdfParser = new pdfParse.PDFParse(uint8Array)
-    const result = await pdfParser.getText()
-    return result?.text || ''
+    if (extension === '.pdf') {
+        const pdfParser = new pdfParse.PDFParse(new Uint8Array(file.buffer))
+        const result = await pdfParser.getText()
+        return result?.text || ''
+    }
+
+    if (extension === '.docx') {
+        const result = await mammoth.extractRawText({ buffer: file.buffer })
+        return result.value
+    }
+
+    const error = new Error('Resume must be a PDF or DOCX file')
+    error.statusCode = 400
+    throw error
 }
 
 /**
- * @description Controller to generate interview report based on self description, resume pdf and job description.
+ * @description Controller to generate an interview report from a resume or self description and job description.
  */
 
 async function generateInterviewReportController(req, res) {
@@ -27,8 +39,8 @@ async function generateInterviewReportController(req, res) {
             return res.status(400).json({ message: 'Please upload a resume or enter a self description' })
         }
 
-        const resumeText = req.file?.buffer
-            ? await extractPdfText(req.file.buffer)
+        const resumeText = req.file
+            ? await extractResumeText(req.file)
             : ''
 
         const aiReport = await generateInterviewReport({
@@ -55,7 +67,7 @@ async function generateInterviewReportController(req, res) {
         })
     } catch (error) {
         console.error('generateInterviewReportController error:', error)
-        res.status(500).json({ message: error.message || 'Failed to generate interview report' })
+        res.status(error.statusCode || 500).json({ message: error.message || 'Failed to generate interview report' })
     }
 }
 

@@ -23,7 +23,7 @@ ${jobDescription}
 Analyze the actual skills, projects, and experience mentioned above and tailor everything specifically to this candidate and this job.`
 
     const response = await groq.chat.completions.create({
-        model: 'llama-3.3-70b-versatile',
+        model: "openai/gpt-oss-120b",        
         temperature: 0.8,
         max_tokens: 8000,
         top_p: 0.9,
