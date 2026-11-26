@@ -1,10 +1,12 @@
-import React, { useState, useRef } from 'react'
+import { useState, useRef } from 'react'
 import '../style/home.scss'
 import { useInterview } from '../hooks/useInterview'
 import { useNavigate } from 'react-router'
+import { useAuth } from '../../auth/hooks/useAuth'
 
 const Home = () => {
   const { loading, generateReport } = useInterview()
+  const { handleLogout } = useAuth()
   const [formData, setFormData] = useState({
     jobDescription: '',
     selfDescription: '',
@@ -66,6 +68,16 @@ const Home = () => {
             <p className='eyebrow'>Create Your Custom</p>
             <h1>Interview Plan</h1>
           </div>
+          <button
+            type='button'
+            className='logout-button'
+            onClick={async () => {
+              await handleLogout()
+              navigate('/login', { replace: true })
+            }}
+          >
+            Log out
+          </button>
           <p className='hero-card__subtitle'>Let our AI analyze the job requirements and your unique profile to build a winning strategy.</p>
         </header>
 
@@ -148,9 +160,8 @@ const Home = () => {
 
         <div className='hero-card__footer'>
           <nav className='footer-nav'>
-            <a href='#'>Privacy Policy</a>
-            <a href='#'>Terms of Service</a>
-            <a href='#'>Help Center</a>
+            <span>Created by Uday Pandey</span>
+            <a href='mailto:imailuday@gmail.com'>imailuday@gmail.com</a>
           </nav>
         </div>
       </section>

@@ -36,15 +36,10 @@ export async function login({ email, password }) {
 
 
 export async function logout() {
-
-    try {
-     const response = await axios.post(`${API_BASE_URL}/api/auth/logout`, {}, {
+   const response = await axios.get(`${API_BASE_URL}/api/auth/logout`, {
             withCredentials: true
           })
      return response.data
-    } catch (error) {
-        console.log(error)
-    }
 }
 
 

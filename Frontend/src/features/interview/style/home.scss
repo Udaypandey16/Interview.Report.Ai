@@ -26,6 +26,22 @@
   gap: 1rem;
 }
 
+.logout-button {
+  align-self: flex-end;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fbff;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.logout-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
 .eyebrow {
   font-size: 0.95rem;
   letter-spacing: 0.18em;
